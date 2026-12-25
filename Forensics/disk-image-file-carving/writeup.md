@@ -10,7 +10,7 @@ A raw disk image was provided with instructions to recover a deleted file and id
 
 ## Methodology
 
-1. Confirmed the file type was raw/unstructured (`file` reported simply "data" — no recognizable filesystem magic bytes at the start).
+1. Confirmed the file type was raw/unstructured (`file` just said "data", with no filesystem magic bytes at the start).
 2. Hex-dumped the image to look for recoverable content directly:
    ```bash
    od -A x -t x1z lost_usb_image.dd | head -80
@@ -24,7 +24,7 @@ A raw disk image was provided with instructions to recover a deleted file and id
    RECOVERED_FILE_END
    ```
 4. Verified the offset: `0x1000` in hex = `4096` in decimal, matching the `RECOVERED_FILE_START` marker position exactly.
-5. Noted the embedded decoy flag (`NOOB{decoy_deleted_note}`) immediately preceding the real submission line — the block explicitly labels which one is real.
+5. Noted the embedded decoy flag (`NOOB{decoy_deleted_note}`) immediately preceding the real submission line. The block explicitly labels which one is real.
 
 ## Tools Used
 
@@ -33,8 +33,8 @@ A raw disk image was provided with instructions to recover a deleted file and id
 
 ## Lessons Learned
 
-- File carving doesn't always require full filesystem parsing — searching raw bytes for known markers/magic strings and null-byte boundaries can be sufficient when structure is deliberately simplified (as in training artifacts).
-- Always convert hex offsets to decimal (or vice versa) explicitly when a challenge's evidence format expects one or the other — an easy source of an otherwise-correct submission being marked wrong.
+- File carving doesn't always require full filesystem parsing. Searching raw bytes for known markers/magic strings and null-byte boundaries can be sufficient when structure is deliberately simplified (as in training artifacts).
+- Always convert hex offsets to decimal (or vice versa) explicitly when a challenge's evidence format expects one or the other. It's an easy way to get a correct answer marked wrong.
 
 ## Flag
 

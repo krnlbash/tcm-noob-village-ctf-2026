@@ -11,7 +11,7 @@ A PDF that appeared to be a harmless access log was provided, with a hint that i
 ## Methodology
 
 1. Confirmed the file was a legitimate PDF (`PDF document, version 1.5`).
-2. Ran `strings` for a quick pass — surfaced nothing beyond the visible page text and PDF boilerplate.
+2. Ran `strings` for a quick pass. It showed nothing beyond the visible page text and PDF boilerplate.
 3. Used `pikepdf` (Python) to walk the PDF's internal object graph directly rather than trusting rendered content:
    ```python
    import pikepdf
@@ -23,7 +23,7 @@ A PDF that appeared to be a harmless access log was provided, with a hint that i
    ```
    /Keywords: NOOB{this_is_not_the_flag_you_are_looking_for}
    ```
-5. Found the **real flag** in a non-standard custom dictionary injected directly into the PDF's Catalog (root object) — not part of the PDF spec, not rendered or surfaced by any standard viewer:
+5. Found the **real flag** in a non-standard custom dictionary injected directly into the PDF's Catalog (root object), not part of the PDF spec, not rendered or surfaced by any standard viewer:
    ```
    /TCMExtra:
      /Type: /TCMChallenge
@@ -39,8 +39,8 @@ A PDF that appeared to be a harmless access log was provided, with a hint that i
 
 ## Lessons Learned
 
-- PDFs are structured object graphs (Catalog → Pages → content streams, plus arbitrary custom dictionaries), not flat documents — sensitive data can be injected anywhere in that graph, completely independent of both the rendered page content and the standard `/Info` metadata block most people check first.
-- Standard metadata fields (Author, Keywords, Subject) are the *first* place a scanner or curious viewer looks — a well-designed decoy in exactly that location can catch people who stop investigating too early.
+- PDFs are structured object graphs (Catalog → Pages → content streams, plus arbitrary custom dictionaries), not flat documents. Sensitive data can be injected anywhere in that graph, completely independent of both the rendered page content and the standard `/Info` metadata block most people check first.
+- Standard metadata fields (Author, Keywords, Subject) are the *first* place a scanner or curious viewer looks. A well-designed decoy in exactly that location can catch people who stop investigating too early.
 
 ## Flag
 

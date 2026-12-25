@@ -10,7 +10,7 @@ Tasked with reviewing a public-facing website for accidentally exposed informati
 
 ## Methodology
 
-1. Fetched the root page — clean, unremarkable managed-hosting marketing content. No flag, no comments, no obvious hints in the rendered page.
+1. Fetched the root page. Just normal marketing content, no flag and no hints.
 2. Checked standard recon paths:
    ```bash
    curl -s https://portal.ecyber.org/robots.txt
@@ -21,7 +21,7 @@ Tasked with reviewing a public-facing website for accidentally exposed informati
    Disallow: /cgi-bin/
    Disallow: /portal-staging/
    ```
-   `robots.txt` directly named a path the owners didn't want crawled — `Disallow` is a *request*, not an access control, so it effectively map out exactly where to look.
+   `robots.txt` directly named a path the owners didn't want crawled. `Disallow` is a *request*, not an access control, so it basically tells you where to look.
 3. Fetched the disallowed path directly:
    ```bash
    curl -s https://portal.ecyber.org/portal-staging/
@@ -44,8 +44,8 @@ Tasked with reviewing a public-facing website for accidentally exposed informati
 
 ## Lessons Learned
 
-- `robots.txt` is a crawler-politeness convention, not a security boundary — listing sensitive paths in it is a well-known way to accidentally advertise them to attackers who don't respect the `Disallow` directive.
-- HTML comments are a classic leftover-debug-info leak vector; always pull raw page source (`curl`/View Source), not just what renders, since markdown-style content extraction tools typically strip comments.
+- `robots.txt` is a crawler-politeness convention, not a security boundary. Listing sensitive paths in it is a well-known way to accidentally advertise them to attackers who don't respect the `Disallow` directive.
+- HTML comments are easy to leave behind and they don't show on the rendered page, so always check the raw source (`curl` or View Source).
 
 ## Flag
 

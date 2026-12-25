@@ -10,7 +10,7 @@ A public repository looked clean in its current state, but its commit history wa
 
 ## Methodology
 
-1. Reviewed the current file tree — a `secrets.json` file was present at the root, an immediate red flag given the name doesn't fit the repo's actual purpose (a curated jobs list).
+1. Reviewed the current file tree. A `secrets.json` file was present at the root, an immediate red flag given the name doesn't fit the repo's actual purpose (a curated jobs list).
 2. Fetched it directly and decoded its Base64 content:
    ```bash
    echo "<base64 content of secrets.json>" | base64 -d
@@ -26,7 +26,7 @@ A public repository looked clean in its current state, but its commit history wa
    ```bash
    git log --all -p | grep -i "NOOB{"
    ```
-   No hits — meaning the flag was never present in plaintext in any diff shown by default text search (it turned out to be base64-encoded).
+   No hits, meaning the flag was never present in plaintext in any diff shown by default text search (it turned out to be base64-encoded).
 5. Searched for any files deleted at any point in history:
    ```bash
    git log --all --diff-filter=D --summary | grep delete
@@ -56,7 +56,7 @@ A public repository looked clean in its current state, but its commit history wa
 ## Lessons Learned
 
 - **Deleting a file from a Git repository does not remove it from history.** Every prior version of every blob remains fully recoverable via `git show <commit>^:<path>` (or `<commit>~1:<path>`) as long as the commit isn't garbage-collected/rewritten (e.g. via `git filter-repo` + a forced push + GC), which is exactly why secret-scanning tools and BFG Repo-Cleaner exist.
-- Filename similarity (`secret.json` vs. `secrets.json`) is a deliberate misdirection technique — always check for near-duplicate filenames when a decoy seems too easy.
+- Filename similarity (`secret.json` vs. `secrets.json`) is a deliberate trick, so always check for near-duplicate filenames when a decoy seems too easy.
 - `git log --all --diff-filter=D --summary` is the fastest way to enumerate every file ever deleted across every branch/ref in a repository, regardless of which branch currently "hides" that history.
 
 ## Flag

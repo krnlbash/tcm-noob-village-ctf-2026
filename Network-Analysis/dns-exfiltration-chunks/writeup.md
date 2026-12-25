@@ -1,4 +1,4 @@
-# TCM Security: CTF @ DEF CON 2026 — Noob Village
+# TCM Security CTF @ DEF CON 2026: Noob Village
 ## Challenge: Beacon in the Noise (DNS Exfiltration)
 
 **Category:** Network Packet Analysis
@@ -34,7 +34,7 @@ The capture was intentionally cluttered with legitimate-looking DNS traffic to m
   1-QUJDREVGRw.decoy.first-signal.local  -> "ABCDEFG"
   2-SU5WQUxJRA.decoy.first-signal.local  -> "INVALID"
   ```
-- A run of 10 sequential `telemetryN.example.org` queries (0–9) — looks like beacon/heartbeat traffic but carries no encoded payload, another distraction.
+- A run of 10 sequential `telemetryN.example.org` queries (0 to 9). It looks like beacon/heartbeat traffic but carries no encoded payload, another distraction.
 
 ### Finding the Real Exfil Channel
 
@@ -47,7 +47,7 @@ Buried among the decoys were four DNS queries under a distinctly different subdo
 4-bC5sb2NhbHxjaHVua3M9NA.exfil.first-signal.local
 ```
 
-The `N-` prefix on each label is a sequence number, indicating this is chunked/staged exfiltration over DNS — a common technique to smuggle data out through DNS queries by encoding it into subdomain labels (which routinely bypass egress filtering since DNS is rarely blocked outbound).
+The `N-` prefix on each label is a sequence number, indicating this is chunked/staged exfiltration over DNS. The data sits inside the subdomain labels, which often gets past egress filtering because DNS is rarely blocked.
 
 ### Reassembly
 
@@ -72,7 +72,7 @@ Output:
 NOOB{dns_chunks_tell_stories}|domain=exfil.first-signal.local|chunks=4
 ```
 
-The decoded payload contains the flag and its own evidence fields directly — confirming both the exfiltration domain and the chunk count in one shot.
+The decoded payload contains the flag and its own evidence fields directly, confirming both the exfiltration domain and the chunk count in one shot.
 
 ### Conclusion
 
@@ -87,5 +87,5 @@ NOOB{dns_chunks_tell_stories}|domain=exfil.first-signal.local|chunks=4
 ### Key Takeaways
 
 - DNS-based exfiltration hides payload data inside subdomain labels, encoded (commonly base64/base32) and split into chunks small enough to fit within DNS label length limits (63 bytes per label).
-- A sequence-number prefix (`1-`, `2-`, `3-`...) on chunked labels is the reassembly key — order matters, and mis-ordering produces garbage on decode.
-- CTF authors will litter a capture with plausible-but-empty decoys (`.local`/`.example.*` domains, base64 strings that decode to junk) specifically to slow down naive "decode everything and hope" approaches — the giveaway is usually a distinct, self-consistent subdomain/naming pattern shared only by the real exfil packets.
+- A sequence-number prefix (`1-`, `2-`, `3-`...) on chunked labels gives you the order. Get it wrong and the decode comes out as garbage.
+- CTF authors will litter a capture with plausible-but-empty decoys (`.local`/`.example.*` domains, base64 strings that decode to junk) specifically to slow down naive "decode everything and hope" approaches. The giveaway is usually a distinct, self-consistent subdomain/naming pattern shared only by the real exfil packets.

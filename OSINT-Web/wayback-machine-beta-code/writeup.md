@@ -10,13 +10,13 @@ An early-access beta code was briefly published on a beta website and later remo
 
 ## Methodology
 
-1. Checked the live site — beta access was closed, with a generic "thanks for signing up" placeholder page. No code present.
+1. Checked the live site. Beta access was closed, with a generic "thanks for signing up" placeholder page. No code present.
 2. Queried the Wayback Machine's Availability API for the closest snapshot:
    ```bash
    curl -s "https://archive.org/wayback/available?url=beta.ecyber.org" | python3 -m json.tool
    ```
-   This returned a snapshot from **Aug 7, 2026** — but fetching it showed the same "closed" placeholder, meaning it was captured *after* the code was already pulled.
-3. Queried the CDX API for the exact URL — came back empty, suggesting no history for that literal URL string.
+   This returned a snapshot from **Aug 7, 2026**, but fetching it showed the same "closed" placeholder, meaning it was captured *after* the code was already pulled.
+3. Queried the CDX API for the exact URL. It came back empty.
 4. Broadened the query using `matchType=domain` to catch the domain more flexibly:
    ```bash
    curl -s "https://web.archive.org/cdx/search/cdx?url=ecyber.org&matchType=domain&output=json&fl=timestamp,original,statuscode&collapse=urlkey"
@@ -39,9 +39,9 @@ An early-access beta code was briefly published on a beta website and later remo
 
 ## Lessons Learned
 
-- The Wayback Availability API only returns the *closest* single snapshot by default — it can silently point you at a post-change capture rather than the one you actually need. Always cross-check with the full CDX listing.
+- The Wayback Availability API only returns the *closest* single snapshot by default. It can silently point you at a post-change capture rather than the one you actually need. Always cross-check with the full CDX listing.
 - CDX's default exact-URL match can miss captures under slightly different normalized forms; `matchType=domain` (or `prefix`) casts a wider net and can surface earlier/different snapshots.
-- Appending `id_` to a Wayback URL returns the raw, unmodified page content instead of the JS-instrumented replay wrapper — cleaner for scripting/parsing.
+- Appending `id_` to a Wayback URL returns the raw, unmodified page content instead of the JS-instrumented replay wrapper, cleaner for scripting/parsing.
 
 ## Flag
 

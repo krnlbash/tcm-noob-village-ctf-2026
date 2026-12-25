@@ -24,7 +24,7 @@ A compiled program that requests authentication and denies access when run was p
 
 ## Lessons Learned
 
-- Not all "hidden" data in a binary requires disassembly or debugging — a stripped binary can still leak sensitive strings directly in `.rodata` if the developer embedded them without care (e.g. leftover debug flags, hardcoded secrets, or in this case, a training flag).
+- Not all "hidden" data in a binary requires disassembly or debugging. A stripped binary can still leak sensitive strings directly in `.rodata` if the developer embedded them without care (e.g. leftover debug flags, hardcoded secrets, or in this case, a training flag).
 - Always try the cheapest static analysis technique (`strings`) before reaching for a disassembler/debugger.
 
 ## Flag

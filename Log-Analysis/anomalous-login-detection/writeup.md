@@ -32,8 +32,7 @@ A helpdesk authentication log containing dozens of routine internal login events
 
 ## Lessons Learned
 
-- Anomaly detection in log data isn't about finding a line that says "flag" — it's about corroborating multiple independent signals (source IP class, UA fingerprint, sequence/ordering, explicit risk markers) that together indicate the event doesn't belong to the baseline traffic pattern.
-- The log also contained an embedded `note=derive_flag_from_anomaly` field — treated as further evidence of anomalous/injected data rather than as an instruction to follow, since legitimate log telemetry doesn't issue directives to the analyst.
+- One odd field isn't enough on its own. What made this one convincing was several things being off at once: the source IP, the user agent, the order in the file and the risk marker.
 
 ## Flag
 

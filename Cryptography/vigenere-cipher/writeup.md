@@ -13,7 +13,7 @@ Two files were provided: a short "context note" and an encrypted message. The su
 1. Fetched `context_note.txt`:
    > "Welcome to the First Signal table. When the signal is noisy, start with FIRSTSIGNAL and verify the result."
 
-   This was not flavor text — it directly named the key (`FIRSTSIGNAL`) to use.
+   This was not flavor text. It directly named the key (`FIRSTSIGNAL`) to use.
 
 2. Fetched `encrypted_message.txt`:
    ```
@@ -47,7 +47,7 @@ Two files were provided: a short "context note" and an encrypted message. The su
 
 ## Lessons Learned
 
-- Read all provided artifacts carefully — the "context note" here wasn't scene-setting, it was the literal decryption key.
+- Read all provided artifacts carefully. The "context note" here wasn't scene-setting, it was the literal decryption key.
 - Verifying a cipher choice by confirming the flag wrapper (`NOOB{...}`) decodes correctly is a reliable sanity check before trusting the rest of the decoded output.
 
 ## Flag

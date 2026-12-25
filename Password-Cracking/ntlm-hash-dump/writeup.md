@@ -1,4 +1,4 @@
-# TCM Security: CTF @ DEF CON 2026
+# TCM Security CTF @ DEF CON 2026
 ## Challenge: Weak Password in a Compromised Hash Dump
 
 **Category:** Password Cracking / Windows Internals
@@ -32,8 +32,8 @@ username:RID:LM_hash:NTLM_hash:::
 
 Key identifying details:
 
-- Every account's **LM hash field** is `aad3b435b51404eeaad3b435b51404ee` — this is the fixed constant Windows writes when LM hashing is disabled (which it is, by default, on any modern Windows build). It is *not* an actual password hash and can be ignored.
-- The 32-character hex value in the 4th field is the **NTLM hash** — `MD4(UTF-16LE(password))`, with no salt. This lack of salting is exactly why NTLM hashes are crackable via wordlist/brute-force at high speed.
+- Every account's **LM hash field** is `aad3b435b51404eeaad3b435b51404ee`. This is the fixed constant Windows writes when LM hashing is disabled (which it is, by default, on any modern Windows build). It is *not* an actual password hash and can be ignored.
+- The 32-character hex value in the 4th field is the **NTLM hash**, `MD4(UTF-16LE(password))`, with no salt. This lack of salting is exactly why NTLM hashes are crackable via wordlist/brute-force at high speed.
 - The `Guest` account's NTLM hash, `31d6cfe0d16ae931b73c59d7e0c089c0`, is another well-known constant: it's the NTLM hash of an **empty string**, confirming the Guest account has no password set (expected/default, and not our weak-password target).
 
 **Hash type: NTLM (unsalted MD4 of the UTF-16LE password)**
@@ -51,21 +51,21 @@ def ntlm(pw):
     return h.hexdigest()
 ```
 
-(Python's built-in `hashlib` doesn't support MD4 directly on modern OpenSSL builds, since MD4 is deprecated — `pycryptodome`'s `Crypto.Hash.MD4` was used instead.)
+(Python's built-in `hashlib` doesn't support MD4 directly on modern OpenSSL builds, since MD4 is deprecated. `pycryptodome`'s `Crypto.Hash.MD4` was used instead.)
 
-A wordlist was built combining generic weak-password patterns (`password`, `123456`, `qwerty`, `letmein`, etc.) with **context clues from the usernames themselves** — `fmulder`, `dskully`, and `wskinner` are a clear reference to *The X-Files* (Fox Mulder, Dana Scully, Walter Skinner), so show-related terms were added: `trustno1`, `xfiles`, `scully`, `mulder`, `skinner`, `believe`, `truthisoutthere`, etc.
+A wordlist was built combining generic weak-password patterns (`password`, `123456`, `qwerty`, `letmein`, etc.) with **context clues from the usernames themselves**. `fmulder`, `dskully`, and `wskinner` are a clear reference to *The X-Files* (Fox Mulder, Dana Scully, Walter Skinner), so show-related terms were added: `trustno1`, `xfiles`, `scully`, `mulder`, `skinner`, `believe`, `truthisoutthere`, etc.
 
 ### 4. Results
 
 | Account | NTLM Hash | Cracked? |
 |---|---|---|
-| Administrator | `ebcdafb71e081743249850098f39b0aa` | No match — strong password |
+| Administrator | `ebcdafb71e081743249850098f39b0aa` | No match in my wordlist |
 | Guest | `31d6cfe0d16ae931b73c59d7e0c089c0` | Empty password (disabled account) |
 | **fmulder** | `f773c5db7ddebefa4b0dae7ee8c50aea` | **`trustno1`** ✅ |
-| dskully | `dfbc1fad6de1554bc02a4b4d1d82c136` | No match — strong password |
-| wskinner | `e6c17f50dd31dd495acdab81f25cd477` | No match — strong password |
+| dskully | `dfbc1fad6de1554bc02a4b4d1d82c136` | No match in my wordlist |
+| wskinner | `e6c17f50dd31dd495acdab81f25cd477` | No match in my wordlist |
 
-`trustno1` is a well-known *X-Files* catchphrase, which made it both a fitting themed password for `fmulder` (Fox Mulder) and a predictable one — exactly the kind of pop-culture-based weak password that wordlist attacks are built to catch.
+`trustno1` is a well-known *X-Files* catchphrase, which made it both a fitting themed password for `fmulder` (Fox Mulder) and a predictable one, exactly the kind of pop-culture-based weak password that wordlist attacks are built to catch.
 
 Verification:
 ```python

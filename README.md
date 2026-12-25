@@ -1,18 +1,10 @@
-# TCM Security CTF @ DEF CON 2026 — Writeups
+# TCM Security CTF @ DEF CON 2026: Writeups
 
-This work © 2026 Muhammad Abdullah Maaz is licensed under CC BY 4.0.
-To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/
+My writeups for the Noob Village track of TCM Security's CTF at DEF CON 2026. I played as **krnlbash** and solved 18 challenges.
 
-This repository contains my write-ups and solutions for the TCM Security CTF at DEF CON 2026, played under the alias **krnlbash**.
+It's a beginner track, so these are beginner challenges. Each writeup covers the challenge, the steps, the tools and what I took away from it. Flags are included.
 
-## 📊 Summary
-
-* **Total Challenges Solved:** 18
-* **Categories Covered:** Log Analysis, Network Analysis, Cryptography, Reverse Engineering, OSINT/DNS, Web Reconnaissance, Digital Forensics, Web Exploitation, Git Forensics, Malware Analysis, Password Cracking, Memory Forensics
-
-Each write-up follows the same structure: **Challenge Description → Methodology → Tools Used → Lessons Learned → Flag**, so the reasoning process is as visible as the answer.
-
-## 📁 Navigation
+## Writeups
 
 ### Log Analysis
 - [Anomalous Login Detection](./Log-Analysis/anomalous-login-detection/writeup.md)
@@ -20,7 +12,7 @@ Each write-up follows the same structure: **Challenge Description → Methodolog
 ### Network Analysis
 - [Cleartext Credentials in a PCAP](./Network-Analysis/cleartext-credentials-pcap/writeup.md)
 - [Exfiltrated File Recovery](./Network-Analysis/exfiltrated-file-recovery/writeup.md)
-- [DNS Exfiltration — Beacon in the Noise](./Network-Analysis/dns-exfiltration-chunks/writeup.md)
+- [DNS Exfiltration: Beacon in the Noise](./Network-Analysis/dns-exfiltration-chunks/writeup.md)
 
 ### Cryptography
 - [ROT13 Decoding](./Cryptography/rot13-decode/writeup.md)
@@ -48,24 +40,28 @@ Each write-up follows the same structure: **Challenge Description → Methodolog
 - [Recovering a Deleted Secret from Git History](./Git-Forensics/deleted-secrets-in-history/writeup.md)
 
 ### Malware Analysis
-- [Macro Aggression — Deobfuscating a Hidden VBA Payload](./Malware-Analysis/macro-aggression-docx-deobfuscation/writeup.md)
+- [Macro Aggression: Deobfuscating a Hidden VBA Payload](./Malware-Analysis/macro-aggression-docx-deobfuscation/writeup.md)
 
 ### Password Cracking
 - [Cracking a Weak Password from an NTLM Hash Dump](./Password-Cracking/ntlm-hash-dump/writeup.md)
 
 ### Memory Forensics
-- [Ghost Process Beacon — Identifying a Masquerading Process](./Memory-Forensics/ghost-process-beacon/writeup.md)
+- [Ghost Process Beacon: Identifying a Masquerading Process](./Memory-Forensics/ghost-process-beacon/writeup.md)
 
-## 🛠️ Tools Referenced Across Challenges
+## Tools used
 
 `dig` · `curl` · `git` · Python 3 (`scapy`, `pyjwt`, `pikepdf`, `pycryptodome`) · `strings` · `od` · `base64` · `oletools` (`olevba`) · Wayback Machine CDX/Availability APIs
 
-## About Me
+## About me
 
-I'm **Muhammad Abdullah Maaz** (krnlbash) — a Cybersecurity student at Air University's NCSA, still finding my footing in the field. I'm comfortable with C++ and Linux, picking up Python and Bash along the way, and I spend most of my time hands-on: practicing on cybersecurity platforms, competing in CTFs, and building small things to learn by doing.
+I'm Muhammad Abdullah Maaz (krnlbash), a cybersecurity student at Air University's NCSA, still finding my footing in the field. I'm comfortable with C++ and Linux, and picking up Python and Bash along the way. Most of my time goes into hands-on stuff: practice platforms, CTFs and small projects.
 
-Cybersecurity in the context of modern air warfare has interested me since school — radar systems, air defence networks, avionics, network-centric operations, and figuring out how an adversary would actually go about breaking them.
+I've been interested in the cyber side of air warfare since school: radar systems, air defence networks, avionics, and how someone would actually go about breaking them.
 
----
+## Note
 
-*Note: This repository is for educational/portfolio purposes. All challenge instances, target domains, and hosted applications referenced here were purpose-built training environments provided by TCM Security for this CTF and are not live production systems.*
+This repo is for learning. Every target in it was a training environment set up by TCM Security for this CTF, not a live system.
+
+## License
+
+This work © 2026 Muhammad Abdullah Maaz is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
