@@ -23,7 +23,7 @@ A PDF that appeared to be a harmless access log was provided, with a hint that i
    ```
    /Keywords: NOOB{this_is_not_the_flag_you_are_looking_for}
    ```
-5. Found the **real flag** in a non-standard custom dictionary injected directly into the PDF's Catalog (root object), not part of the PDF spec, not rendered or surfaced by any standard viewer:
+5. Found the **real flag** in a non-standard custom dictionary injected directly into the PDF's Catalog (root object), not part of the PDF spec, not rendered or shown by any standard viewer:
    ```
    /TCMExtra:
      /Type: /TCMChallenge

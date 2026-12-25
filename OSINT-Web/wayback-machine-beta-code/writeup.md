@@ -21,7 +21,7 @@ An early-access beta code was briefly published on a beta website and later remo
    ```bash
    curl -s "https://web.archive.org/cdx/search/cdx?url=ecyber.org&matchType=domain&output=json&fl=timestamp,original,statuscode&collapse=urlkey"
    ```
-   This surfaced an **earlier** snapshot from **July 18, 2026** that the exact-match query had missed.
+   This showed an **earlier** snapshot from **July 18, 2026** that the exact-match query had missed.
 5. Fetched the raw (un-rewritten) HTML of that earlier snapshot using the `id_` modifier:
    ```bash
    curl -s "https://web.archive.org/web/20260718024534id_/https://beta.ecyber.org/"

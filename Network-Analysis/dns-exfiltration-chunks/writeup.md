@@ -72,7 +72,7 @@ Output:
 NOOB{dns_chunks_tell_stories}|domain=exfil.first-signal.local|chunks=4
 ```
 
-The decoded payload contains the flag and its own evidence fields directly, confirming both the exfiltration domain and the chunk count in one shot.
+The decoded payload contains the flag and its own evidence fields directly, confirming both the exfiltration domain and the chunk count in one go.
 
 ### Conclusion
 
@@ -86,6 +86,6 @@ NOOB{dns_chunks_tell_stories}|domain=exfil.first-signal.local|chunks=4
 
 ### Key Takeaways
 
-- DNS-based exfiltration hides payload data inside subdomain labels, encoded (commonly base64/base32) and split into chunks small enough to fit within DNS label length limits (63 bytes per label).
+- DNS-based exfiltration hides payload data inside subdomain labels, encoded (often base64/base32) and split into chunks small enough to fit within DNS label length limits (63 bytes per label).
 - A sequence-number prefix (`1-`, `2-`, `3-`...) on chunked labels gives you the order. Get it wrong and the decode comes out as garbage.
 - CTF authors will litter a capture with plausible-but-empty decoys (`.local`/`.example.*` domains, base64 strings that decode to junk) specifically to slow down naive "decode everything and hope" approaches. The giveaway is usually a distinct, self-consistent subdomain/naming pattern shared only by the real exfil packets.

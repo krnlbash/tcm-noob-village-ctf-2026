@@ -24,7 +24,7 @@ A raw disk image was provided with instructions to recover a deleted file and id
    RECOVERED_FILE_END
    ```
 4. Verified the offset: `0x1000` in hex = `4096` in decimal, matching the `RECOVERED_FILE_START` marker position exactly.
-5. Noted the embedded decoy flag (`NOOB{decoy_deleted_note}`) immediately preceding the real submission line. The block explicitly labels which one is real.
+5. Noted the embedded decoy flag (`NOOB{decoy_deleted_note}`) immediately preceding the real submission line. The block labels which one is real.
 
 ## Tools Used
 
@@ -34,7 +34,7 @@ A raw disk image was provided with instructions to recover a deleted file and id
 ## Lessons Learned
 
 - File carving doesn't always require full filesystem parsing. Searching raw bytes for known markers/magic strings and null-byte boundaries can be sufficient when structure is deliberately simplified (as in training artifacts).
-- Always convert hex offsets to decimal (or vice versa) explicitly when a challenge's evidence format expects one or the other. It's an easy way to get a correct answer marked wrong.
+- Always convert hex offsets to decimal (or vice versa) when a challenge's evidence format expects one or the other. It's an easy way to get a correct answer marked wrong.
 
 ## Flag
 

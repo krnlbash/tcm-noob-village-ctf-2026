@@ -42,7 +42,7 @@ Two things stand out immediately:
 
 1. **`svchost32.exe`**: note the trailing `32`. Legitimate `svchost.exe` processes on Windows are always spawned by `services.exe` (PID 564 in this dump) and run under `SYSTEM`/`NETWORK SERVICE`/`LOCAL SERVICE`. This process instead has **PPID 620**, which is `explorer.exe`, a user's interactive desktop session, and it's running as `mia`, not `SYSTEM`. That's a classic masquerade: a malicious binary named to look like a trusted system process, dropped into the wrong process lineage.
 
-2. **`svchost32.exe` (PID 1337) is the parent of `powershell.exe` (PID 1888)**, explicitly annotated `encoded beacon helper`. The memory dump corroborates this:
+2. **`svchost32.exe` (PID 1337) is the parent of `powershell.exe` (PID 1888)**, annotated `encoded beacon helper`. The memory dump backs this up:
 
 ```
 CommandLine=powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand <redacted>
@@ -82,5 +82,5 @@ NOOB{ghost_process_beacon}|process=svchost32.exe|c2=beacon.first-signal.local
 ### Key Takeaways
 
 - Always validate a suspicious process against its **parent-child lineage** and **execution context (user vs. SYSTEM)**. Name alone (`svchost32.exe` vs `svchost.exe`) is often the only visible tell.
-- Multiple "flag-shaped" strings in an artifact should be triangulated against independent evidence (process table + netstat) before submission. CTF authors plant decoys specifically to catch rushed analysis.
+- Multiple "flag-shaped" strings in an artifact should be checked against independent evidence (process table + netstat) before submission. CTF authors plant decoys specifically to catch rushed analysis.
 - Hidden-window PowerShell with `-EncodedCommand` spawned from a non-standard parent is a strong indicator of beaconing/C2 activity.
